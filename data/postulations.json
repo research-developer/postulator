@@ -1,0 +1,60 @@
+{
+  "https://example.org/p/abc": {
+    "@id": "https://example.org/p/abc",
+    "@type": "Conjecture",
+    "title": "ABC Conjecture",
+    "statement": "For ε>0, there exist only finitely many triples (a, b, c) of coprime positive integers with a + b = c that violate c > rad(abc)^(1+ε).",
+    "annotations": [
+      {
+        "annotator": {
+          "name": "Preston"
+        },
+        "content": "Rechecking after server reload; dict-safe tool path should work.",
+        "dateCreated": "2025-08-27T05:25:00Z",
+        "type": "comment",
+        "targets": [
+          "https://example.org/p/abc#statement"
+        ]
+      },
+      {
+        "annotator": {
+          "name": "Preston"
+        },
+        "content": "Open problem; substantial progress via modular forms.",
+        "dateCreated": "2025-08-27T05:18:00Z",
+        "type": "comment",
+        "targets": [
+          "https://example.org/p/abc#statement"
+        ]
+      }
+    ],
+    "relatedPostulations": [
+      {
+        "@id": "https://example.org/p/mordell",
+        "relationship": "uses",
+        "title": "Mordell's conjecture (Faltings' theorem)",
+        "strength": 0.6
+      },
+      {
+        "@id": "https://example.org/p/abc-variant",
+        "relationship": "extends",
+        "title": "ABC variant over function fields",
+        "strength": 0.4
+      }
+    ],
+    "backlinks": [
+      {
+        "sourceId": "https://doi.org/10.1007/s00222-020-00956-5",
+        "citationType": "discusses",
+        "sourceTitle": "Heights and Diophantine inequalities",
+        "dateDiscovered": "2025-08-27T05:18:30Z"
+      },
+      {
+        "sourceId": "https://arxiv.org/abs/2401.12345",
+        "citationType": "mentions",
+        "sourceTitle": "A survey on Diophantine inequalities",
+        "dateDiscovered": "2025-08-27T05:26:00Z"
+      }
+    ]
+  }
+}

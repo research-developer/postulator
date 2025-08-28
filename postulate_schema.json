@@ -1,0 +1,367 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/theoretical-postulation",
+  "@context": {
+    "@vocab": "https://example.org/vocab/research/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "dc": "http://purl.org/dc/terms/",
+    "schema": "http://schema.org/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "theorem": "https://mathworld.wolfram.com/",
+    "conjecture": "https://example.org/vocab/conjecture/",
+    "postulation": "https://example.org/vocab/postulation/"
+  },
+  "title": "Theoretical Postulation with Annotated Conjecture Schema",
+  "description": "A JSON Schema for representing theoretical postulations, conjectures, and their relationships in academic research",
+  "type": "object",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri",
+      "description": "Unique identifier for this postulation",
+      "x-jsonld-type": "@id"
+    },
+    "@type": {
+      "type": "string",
+      "enum": [
+        "Postulation",
+        "Conjecture",
+        "Theorem",
+        "Hypothesis",
+        "Lemma"
+      ],
+      "description": "Type of theoretical statement",
+      "x-jsonld-type": "@type"
+    },
+    "title": {
+      "type": "string",
+      "description": "Title of the theoretical postulation",
+      "dc:title": true,
+      "schema:name": true
+    },
+    "statement": {
+      "type": "string",
+      "description": "The formal statement of the postulation or conjecture",
+      "conjecture:formalStatement": true
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Person"
+      },
+      "description": "Authors who proposed this postulation",
+      "dc:creator": true
+    },
+    "dateProposed": {
+      "type": "string",
+      "format": "date",
+      "description": "Date when the postulation was first proposed",
+      "dc:created": true
+    },
+    "annotations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Annotation"
+      },
+      "description": "Scholarly annotations and commentary"
+    },
+    "relatedPostulations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Reference"
+      },
+      "description": "Cross-references to related postulations, theorems, or conjectures",
+      "conjecture:relatedTo": true
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Alternative names or aliases for this postulation",
+      "schema:alternateName": true,
+      "rdfs:label": true
+    },
+    "backlinks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Backlink"
+      },
+      "description": "References to this postulation from other works",
+      "x-semantic-annotation": "incoming-references"
+    },
+    "proofStatus": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "proven",
+            "disproven",
+            "open",
+            "partial"
+          ],
+          "conjecture:proofStatus": true
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Confidence level in the conjecture (0-1)"
+        },
+        "lastUpdated": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "description": "Supporting or refuting evidence"
+    },
+    "mathematicalContext": {
+      "type": "object",
+      "properties": {
+        "domain": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Mathematical domains (e.g., number theory, topology)"
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Reference"
+          },
+          "description": "Mathematical prerequisites and dependencies"
+        }
+      }
+    }
+  },
+  "required": [
+    "@id",
+    "@type",
+    "title",
+    "statement"
+  ],
+  "$defs": {
+    "Person": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "format": "uri",
+          "description": "ORCID or other persistent identifier"
+        },
+        "name": {
+          "type": "string",
+          "foaf:name": true
+        },
+        "affiliation": {
+          "type": "string",
+          "description": "Institutional affiliation"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "foaf:mbox": true
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "x-jsonld-type": "foaf:Person"
+    },
+    "Annotation": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "annotator": {
+          "$ref": "#/$defs/Person"
+        },
+        "content": {
+          "type": "string",
+          "description": "The annotation content"
+        },
+        "dateCreated": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "comment",
+            "critique",
+            "extension",
+            "clarification"
+          ],
+          "description": "Type of annotation"
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "description": "URI fragments or other postulations this annotation references"
+        }
+      },
+      "required": [
+        "annotator",
+        "content",
+        "dateCreated"
+      ],
+      "x-semantic-annotation": "web-annotation-model"
+    },
+    "Reference": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "format": "uri",
+          "description": "URI of the referenced item"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the referenced work"
+        },
+        "relationship": {
+          "type": "string",
+          "enum": [
+            "implies",
+            "contradicts",
+            "extends",
+            "generalizes",
+            "specializes",
+            "uses",
+            "similar"
+          ],
+          "description": "Relationship type to this postulation"
+        },
+        "strength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Strength of the relationship"
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Alternative identifiers or names for the referenced item"
+        }
+      },
+      "required": [
+        "@id",
+        "relationship"
+      ],
+      "x-cross-reference": true
+    },
+    "Backlink": {
+      "type": "object",
+      "properties": {
+        "sourceId": {
+          "type": "string",
+          "format": "uri",
+          "description": "URI of the work that references this postulation"
+        },
+        "sourceTitle": {
+          "type": "string"
+        },
+        "citationType": {
+          "type": "string",
+          "enum": [
+            "supports",
+            "refutes",
+            "discusses",
+            "builds-upon",
+            "mentions"
+          ],
+          "description": "How this postulation is cited"
+        },
+        "dateDiscovered": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When this backlink was discovered"
+        }
+      },
+      "required": [
+        "sourceId",
+        "citationType"
+      ],
+      "x-backlink-semantic": true
+    },
+    "Evidence": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "computational",
+            "analytical",
+            "experimental",
+            "counterexample",
+            "proof-sketch"
+          ],
+          "description": "Type of evidence"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the evidence"
+        },
+        "source": {
+          "type": "string",
+          "format": "uri",
+          "description": "Source reference for the evidence"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Confidence in this evidence"
+        },
+        "dateAdded": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "type",
+        "description",
+        "confidence"
+      ],
+      "x-evidence-semantics": true
+    }
+  },
+  "$vocabulary": {
+    "https://json-schema.org/draft/2020-12/vocab/core": true,
+    "https://json-schema.org/draft/2020-12/vocab/applicator": true,
+    "https://json-schema.org/draft/2020-12/vocab/validation": true,
+    "https://example.org/vocab/academic-postulation": true,
+    "https://example.org/vocab/cross-reference": true
+  },
+  "x-semantic-mappings": {
+    "conjecture": "https://mathworld.wolfram.com/Conjecture.html",
+    "postulation": "https://plato.stanford.edu/entries/theoretical-terms-science/",
+    "cross-reference-semantics": "https://www.w3.org/TR/annotation-model/",
+    "alias-resolution": "https://www.w3.org/TR/json-ld/#aliasing"
+  },
+  "x-academic-extensions": {
+    "peer-review-integration": true,
+    "citation-tracking": true,
+    "version-control": true,
+    "collaborative-annotation": true
+  }
+}

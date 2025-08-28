@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "server": {
+    "name": "Postulation Server",
+    "entrypoint": "python -m postulator.server",
+    "transport": {
+      "type": "http",
+      "host": "127.0.0.1",
+      "port": 8000
+    }
+  },
+  "profiles": {
+    "stdio": {
+      "entrypoint": "python -m postulator.server",
+      "transport": { "type": "stdio" }
+    }
+  }
+}

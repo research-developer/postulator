@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "postulator-mcp"
+version = "0.1.0"
+description = "Theoretical Postulation MCP server built with FastMCP"
+authors = [{name = "Preston"}]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "fastmcp>=2.0.0"
+]
+
+[project.urls]
+Homepage = "https://example.org/postulator"
+
+[project.scripts]
+postulator = "postulator.server:main"
