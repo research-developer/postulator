@@ -25,3 +25,50 @@ Constraints:
 Context:
 {context}
 """
+
+
+@mcp.prompt
+def rank_candidate_prompt(criteria_csv: str, candidate_text: str, context_text: str) -> str:
+    return f"""
+You are evaluating a research candidate relative to an existing corpus.
+Return a compact JSON object with scores in [0,1] for each requested criterion.
+
+RequestedCriteria: [{criteria_csv}]
+
+Candidate:
+{candidate_text}
+
+CorpusContext:
+{context_text}
+
+Output JSON shape strictly:
+{{
+  "novelty": number | null,
+  "probability": number | null,
+  "recency": number | null,
+  "rationale": string
+}}
+
+Notes:
+- "novelty": higher means more novel relative to corpus.
+- "probability": plausibility that the candidate is true/useful.
+- "recency": how recent the idea/evidence appears (use provided context only).
+- If a criterion is not requested, set it to null.
+"""
+
+
+@mcp.prompt
+def explore_frontier_prompt(query: str, guidance: str) -> str:
+    return f"""
+You help expand a research frontier starting from a seed query.
+Generate a small set of adjacent subjects and brief labels that could be explored next.
+Return compact JSON array with objects having fields: title, statement, hint.
+
+SeedQuery: {query}
+Guidance: {guidance}
+
+Output JSON array only, no prose. Example:
+[
+  {{"title": "<short title>", "statement": "<one-sentence description>", "hint": "<why it's adjacent>"}}
+]
+"""
